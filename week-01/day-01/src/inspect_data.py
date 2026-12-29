@@ -1,4 +1,3 @@
-"""Print aggregate checks without exposing customer messages."""
 import csv
 import re
 from datetime import datetime

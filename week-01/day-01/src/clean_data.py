@@ -1,4 +1,3 @@
-"""Clean the local TWCS sample without publishing identifying fields."""
 import csv
 import re
 from datetime import datetime, timezone

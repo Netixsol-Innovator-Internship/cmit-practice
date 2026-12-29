@@ -1,0 +1,13 @@
+﻿word,language,text,o200k_base_tokens,cl100k_base_tokens
+yes,english,yes,1,1
+yes,roman_urdu,haan,1,2
+yes,urdu,ہاں,2,5
+no,english,no,1,1
+no,roman_urdu,nahi,2,2
+no,urdu,نہیں,2,6
+water,english,water,1,1
+water,roman_urdu,paani,2,2
+water,urdu,پانی,2,3
+tomorrow,english,tomorrow,2,2
+tomorrow,roman_urdu,kal,1,1
+tomorrow,urdu,کل,1,2

@@ -1,0 +1,4 @@
+﻿language,avg_input_tokens,avg_output_tokens,messages_per_day,daily_input_tokens,daily_output_tokens,daily_total_tokens,days_per_month,monthly_total_tokens
+english,6.8,6.33,200,1360,1267,2627,30,78800
+roman_urdu,9.4,9.33,200,1880,1867,3747,30,112400
+urdu,11.7,12.0,200,2340,2400,4740,30,142200

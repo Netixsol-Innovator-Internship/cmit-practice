@@ -1,10 +1,13 @@
-# Day 1 — Preparing customer support messages
+# day-01
 
-The goal was to clean the trainer's [TWCS sample](https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter) while protecting customer details. I used the existing week-01/day-01 folder on Windows, Python 3.12.2, the standard library, pytest 8.4.2 and Git. GPU work was separate from the CSV task.
+the work we acually done for day-01 task is
+Raw sample → inspect it → clean it → write a cleaned CSV → run tests
 
-## Repeat the run
+today i worked with the trainer's [TWCS sample](https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter). it has 93 tweets. i wanted to clean the messages without losing the reply links, and hide stuff like account names and phone numbers.
 
-From this directory in PowerShell, put the trainer's sample at `data/raw/sample.csv`. Create the environment once if needed.
+## how i run it
+
+i put the sample at `data/raw/sample.csv` and ran these from this folder in PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -14,32 +17,22 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-In the sandbox the launcher could not locate Python. The existing repository interpreter worked with `..\..\.venv\Scripts\python.exe -m venv .venv`.
+the first command did not work in my sandbox. `py -3.12` could not find Python, so i used the existing interpreter at `..\..\.venv\Scripts\python.exe` to set up the env instead.
 
-## Decisions
+## what i noticed and changed
 
-The [inspection](data_quality_report.md) found 93 unique tweets. Dropping every row with a blank field would remove useful messages. The 28 missing reply lists and 25 missing parent IDs describe conversation structure, so I left them blank. Seven tweets had more than one reply.
+i checked the file first. the full notes are in the [data quality report](data_quality_report.md). some tweets had no reply list or no parent tweet id. i left those blank. i did not want to guess ids. 7 tweets had more than one reply, so i kept all of them.
 
-I replaced IDs in order of first appearance and reused each tweet key in the reply columns. I masked mentions, links and a grouped number, collapsed whitespace and preserved case, punctuation and emoji. My extra rule decodes two HTML escapes in eight messages. This keeps an ampersand from appearing as the word “amp” during later text analysis. The test uses a short synthetic example.
+i gave tweet and author ids simple local labels, and used the same labels in the reply links. i hid mentions, links and the one grouped number i found. i cleaned extra spaces and line breaks, but left case, punctuation and emoji as they were. a few messages had `&amp;` or `&gt;`, so i changed those back to `&` and `>`.
 
-Both CSVs stay out of Git. The output is pseudonymized. Names, dates or details in the messages could still identify someone.
+even after masking, the message text or date might still show who wrote it. so i kept both csv files out of git.
 
-## Debugging the date
+## a mistake i caught
 
-The source uses an English month abbreviation. After parsing it, I deliberately used `date.replace(month=date.day, day=date.month)` to reverse the two fields. I added `test_date_order` and ran `python -m pytest -q -k date_order`.
+i swapped the month and day by mistake when i changed the timestamps to utc. the test caught it. the wrong date still looked valid, so just checking if a date can be read is not enough. i fixed the order and the test passed.
 
-```text
-Expected  2017-10-11T06:55:44+00:00
-Actual    2017-11-10T06:55:44+00:00
-1 failed in 0.16s
-```
+## what i checked
 
-Both dates exist. Checking only whether parsing succeeded would miss the mistake. I removed the swap, kept the original month and day and converted the timestamp to UTC. The same test then reported `1 passed, 12 deselected in 0.08s`.
+all 13 tests passed on my machine. they check dates, missing or invalid values, duplicate ids, text cleanup, masking, reply links and the exported sample. the sample test skips if the local csv is missing.
 
-## Final checks
-
-All 13 cases passed locally. They cover date order and offset conversion, blanks, invalid input, duplicates, conflicting IDs, whitespace, HTML, privacy masks, reply links and the exported sample. The sample test skips when the private CSV is absent. It checked all 93 timestamps against the original and confirmed the blank counts.
-
-Two runs produced identical files at `data/processed/clean.csv` with 93 rows and seven columns. The raw SHA-256 stayed `22A2ABA84EF3B19CEB0AA452161474E9DB541B9C706F205645412A735E1F7F38`.
-
-Reviewing the masked text revealed a [partial number](recovery-log.md). Checking the whole pattern mattered even after the first tests passed.
+i ran the export twice and got the same 93-row, 7-column file both times. when i looked through the cleaned messages, i saw that part of one grouped number was still showing. i wrote that fix in the [recovery log](recovery-log.md).

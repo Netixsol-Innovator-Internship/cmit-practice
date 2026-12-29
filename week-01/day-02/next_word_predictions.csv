@@ -1,0 +1,16 @@
+﻿prompt,rank,next_token,probability
+I want to buy,1, a,0.205293
+I want to buy,2, the,0.071848
+I want to buy,3, my,0.040299
+I want to buy,4, this,0.038121
+I want to buy,5, something,0.034902
+What is the price,1, of,0.380498
+What is the price,2, you,0.105598
+What is the price,3, that,0.074191
+What is the price,4, for,0.056261
+What is the price,5,?,0.051361
+Please deliver,1, to,0.113045
+Please deliver,2,.,0.061953
+Please deliver,3, a,0.054782
+Please deliver,4, your,0.048410
+Please deliver,5, the,0.047843

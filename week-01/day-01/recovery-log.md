@@ -1,11 +1,11 @@
-# Recovery log
+# recovery log
 
-## Day 1 — Incomplete masking of a grouped number
+## day-01 - i missed part of a number
 
-I expected the long-number rule to hide the complete contact number. It replaced the first five digits but left two groups of three digits visible.
+after cleaning, i looked through the messages and noticed one contact number was not fully hidden. my rule caught the first 5 digits, but the next two groups of 3 digits were still showing.
 
-I checked the processed messages using a display that replaced letters and digits with placeholders. One line showed `[NUMBER] ### ###`. After excluding URLs and mentions, the source showed the pattern `##### ### ###` in one record.
+i used a safe display that turns letters and numbers into placeholders, then checked that row in the original sample. the number was written like `##### ### ###`. my first rule did not cover the spaces and extra groups.
 
-I extended the rule to include up to two following groups of three digits. The masking test now checks that the entire synthetic number disappears while a separate menu option stays readable. I rebuilt the CSV and all 13 tests passed.
+i updated the rule to cover up to two more groups of 3 digits. i also changed the test. it now checks that the whole number is hidden, and that a menu option like `2` still stays readable. i rebuilt the csv and all 13 tests passed.
 
-A passing test for one continuous number did not cover the spacing used in the actual file. I will check the shape of the output as well as the number of matches.
+my first test only checked a number with no spaces. next time i want to look at the actual cleaned text too, not just whether the test passes.
