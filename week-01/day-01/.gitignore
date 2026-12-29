@@ -1,0 +1,13 @@
+data/
+screenshots/
+*.csv
+*.zip
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+*.pem
+kaggle.json
+*.key
+*.tmp
+credentials*
