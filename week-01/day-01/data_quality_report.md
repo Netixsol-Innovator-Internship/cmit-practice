@@ -1,9 +1,13 @@
 # twcs sample - what i found
 
-i checked the sample before cleaning it. it has 93 records. these counts are only for this sample, not the full dataset. some checks overlap, so one record can show up in more than one row. the examples here are made up.
-
+### why i checked first
+i checked the sample before cleaning it. it has 93 records.
+these counts are only for this sample, not the full dataset.
+some checks overlap, so one record can show up in more than one row.
+the examples here are made up.
 to run the check again, use `python src/inspect_data.py` from the day-01 folder.
 
+### what i found
 | what i checked | what i found | what i did |
 |---|---:|---|
 | whole file | 93 rows | i kept all 7 columns and the original row order. |
@@ -22,4 +26,7 @@ to run the check again, use `python src/inspect_data.py` from the day-01 folder.
 | long numbers and email-like text | 1 long number; no email-like matches | i hid the 5-3-3 digit number with [NUMBER]. |
 | unicode and symbols | 15 messages had non-ascii text | i kept these, including emoji. |
 
-this file only has part of each conversation, so a missing reply link does not mean nobody replied. hiding ids and phone numbers also does not make the text fully anonymous. the message or date could still identify someone, so i kept both csv files local.
+### what this means
+this file only has part of each conversation, so a missing reply link does not mean nobody replied.
+hiding ids and phone numbers also does not make the text fully anonymous.
+the message or date could still identify someone, so i kept both csv files local.

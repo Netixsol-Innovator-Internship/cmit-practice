@@ -3,9 +3,18 @@ CM IT Internship – Python practice and data cleaning tasks
 
 ## Week 01
 
-- **day 01 — Data cleaning:** Inspected and cleaned the TWCS sample, masked account details and phone numbers, kept reply links, and checked the work with 13 passing tests. See [Day 01 notes](week-01/day-01/day1.md).
+- **day 01 — Data cleaning:** Inspected and cleaned the TWCS sample, masked account details and phone numbers, kept reply links, and checked the work with 13 passing tests.
 
--**day-2 - How an LLM reads text**  ### my understanding of tokenization
+### my understanding of data cleaning
+first i inspected the raw twcs sample. it has 93 tweets.
+then i cleaned the messages, wrote a cleaned csv, and ran tests.
+i hid mentions, links and phone numbers, but i kept the reply links.
+i did not guess missing ids. if a reply link was blank, i left it blank.
+cleaning is not only about making text look tidy. i also need to keep the conversation structure and check the actual cleaned messages.
+
+- **day 02 — How an LLM reads text:** I compared token counts for English, Roman Urdu and Urdu, tried two tokenizers, and used DistilGPT-2 to predict the next token.
+
+### my understanding of tokenization
 first i made a prediction by myself about which language would use more tokens: English, Urdu or Roman Urdu.
 then i tested my prediction using real data of my everyday used words. i separated the same type of sentences into three languages: English, Urdu and Roman Urdu.
 i used different tokenizers to check which language uses more tokens and how token counts change with each tokenizer.
